@@ -1,26 +1,182 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+/*
+ * TPIS brand palette — derived from the school crest:
+ * royal blue ring, saffron & green shield quarters, red rim.
+ */
+@theme {
+  --font-sans: var(--font-body), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-display-serif), ui-serif, Georgia, serif;
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
+  --color-navy-950: #061430;
+  --color-navy-900: #0a1f44;
+  --color-navy-800: #102a5c;
+  --color-navy-700: #1a3a78;
+  --color-royal-600: #2b46a3;
+  --color-royal-500: #3b5bc4;
+  --color-royal-100: #e3e9f8;
+  --color-royal-50: #f1f4fc;
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+  --color-saffron-700: #a9501a;
+  --color-saffron-600: #c4621f;
+  --color-saffron-500: #e07a2c;
+  --color-saffron-300: #f3b37a;
+  --color-saffron-100: #fdeedd;
+
+  --color-gold-400: #e2b155;
+  --color-gold-300: #ecc87f;
+
+  --color-leaf-700: #1f6b33;
+  --color-leaf-600: #2b8a43;
+  --color-leaf-100: #e3f3e7;
+
+  --color-crest-red: #c8302f;
+
+  --color-ivory: #fbf8f2;
+  --color-sand: #f3ede1;
+  --color-line: #e6dfd0;
+  --color-ink: #17213a;
+  --color-muted: #545e73;
+
+  --shadow-soft: 0 1px 2px rgb(10 31 68 / 0.04), 0 8px 24px -8px rgb(10 31 68 / 0.12);
+  --shadow-lift: 0 2px 4px rgb(10 31 68 / 0.05), 0 18px 40px -12px rgb(10 31 68 / 0.22);
+
+  --animate-fade-up: fade-up 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+
+  @keyframes fade-up {
+    from {
+      opacity: 0;
+      transform: translateY(14px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5.5rem;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    @apply bg-ivory text-ink font-sans antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  h1,
+  h2,
+  h3 {
+    @apply font-display text-navy-900;
+    text-wrap: balance;
+    letter-spacing: -0.01em;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--color-saffron-500);
+    outline-offset: 2px;
+    border-radius: 6px;
+  }
+
+  ::selection {
+    background: var(--color-gold-300);
+    color: var(--color-navy-950);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+@utility btn {
+  @apply inline-flex min-h-12 items-center justify-center gap-2 rounded-full px-6 py-3 text-[0.95rem] font-semibold transition-[background-color,color,box-shadow,transform] duration-200 select-none;
+  &:active {
+    transform: translateY(1px);
+  }
+}
+
+@layer components {
+  .container-x {
+    @apply mx-auto w-full max-w-7xl px-5 sm:px-6 lg:px-8;
+  }
+
+  .section {
+    @apply py-16 sm:py-20 lg:py-28;
+  }
+
+  .eyebrow {
+    @apply inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.2em] text-saffron-700;
+  }
+
+  .eyebrow::before {
+    content: "";
+    @apply h-px w-8 bg-saffron-500;
+  }
+
+  .eyebrow-light {
+    @apply text-gold-300;
+  }
+
+  .eyebrow-light::before {
+    @apply bg-gold-400;
+  }
+
+  .btn-primary {
+    @apply btn bg-saffron-700 text-white shadow-[0_10px_24px_-10px_rgb(169_80_26/0.7)] hover:bg-[#8c4114];
+  }
+
+  .btn-navy {
+    @apply btn bg-navy-900 text-white hover:bg-navy-800;
+  }
+
+  .btn-outline {
+    @apply btn border border-navy-900/20 bg-white/70 text-navy-900 hover:border-navy-900/40 hover:bg-white;
+  }
+
+  .btn-ghost-light {
+    @apply btn border border-white/35 bg-white/10 text-white backdrop-blur-sm hover:bg-white/20;
+  }
+
+  .card {
+    @apply rounded-2xl border border-line bg-white shadow-soft;
+  }
+
+  .link-underline {
+    @apply underline decoration-saffron-500/50 decoration-2 underline-offset-4 transition-colors hover:decoration-saffron-600;
+  }
+}
+
+/* Subtle scroll reveal — CSS only, progressive enhancement. */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .reveal {
+      animation: fade-up linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 40%;
+    }
+  }
+}
+
+/* Native <details> FAQ marker cleanup */
+details > summary {
+  list-style: none;
+}
+details > summary::-webkit-details-marker {
+  display: none;
 }
