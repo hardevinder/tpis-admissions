@@ -1,86 +1,111 @@
-import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import type { Metadata, Viewport } from "next";
+import { Fraunces, Plus_Jakarta_Sans } from "next/font/google";
+
 import "./globals.css";
+import { env } from "@/config/env";
+import { admissionSession, school } from "@/config/school";
+import { SiteHeader } from "@/components/layout/SiteHeader";
+import { SiteFooter } from "@/components/layout/SiteFooter";
+import { MobileActionBar } from "@/components/layout/MobileActionBar";
+import { Analytics } from "@/components/analytics/Analytics";
+import { jsonLdString, schoolJsonLd } from "@/lib/structured-data";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
+const display = Fraunces({
   subsets: ["latin"],
+  variable: "--font-display-serif",
+  display: "swap",
+  axes: ["opsz"],
 });
 
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
+const body = Plus_Jakarta_Sans({
   subsets: ["latin"],
+  variable: "--font-body",
+  display: "swap",
 });
 
-// ⭐ UPDATED FULL METADATA ⭐
+const session = admissionSession.label;
+const defaultTitle = `Admissions Open ${session} | ${school.name}, Ramgarh (Samba)`;
+const defaultDescription = `Admissions ${session} are open at ${school.name} (TPIS), a CBSE-affiliated, English-medium school in Ramgarh, District Samba, Jammu & Kashmir. Enquire online for Pre-Nursery to Class 9.`;
+
 export const metadata: Metadata = {
-  title:
-    "The Pathseekers International School – Admissions Open 2026–27 | TPIS Ramgarh/Vijaypur",
-  description:
-    "Admissions Open 2026–27 at The Pathseekers International School (TPIS), Ramgarh/Vijaypur, District Samba (JKUT). CBSE-aligned learning, safe campus, strong academics, co-curricular activities. Enquire now.",
-
+  metadataBase: new URL(env.siteUrl),
+  title: {
+    default: defaultTitle,
+    template: `%s | ${school.name}`,
+  },
+  description: defaultDescription,
+  applicationName: `${school.shortName} Admissions`,
+  keywords: [
+    `The Pathseekers International School admissions ${admissionSession.slug}`,
+    `TPIS admissions ${admissionSession.slug}`,
+    "school admissions in Ramgarh",
+    "school admissions in Vijaypur",
+    "school admissions in Samba",
+    "CBSE school admissions in Samba",
+    `nursery admissions ${admissionSession.slug}`,
+    "school admission enquiry Jammu and Kashmir",
+  ],
+  authors: [{ name: school.name, url: school.urls.officialWebsite }],
+  creator: school.name,
+  publisher: school.name,
+  category: "education",
+  formatDetection: { telephone: false, email: false, address: false },
+  alternates: { canonical: "/" },
   openGraph: {
-    title:
-      "Admissions Open 2026–27 – The Pathseekers International School (TPIS)",
-    description:
-      "Join TPIS for CBSE-aligned learning, discipline, co-curricular excellence, and holistic student development. Fill enquiry form for Pre-Nursery to Grade 9.",
-    url: "https://tpis-admissions.edubridgeerp.in",
-    siteName: "The Pathseekers International School",
     type: "website",
     locale: "en_IN",
-    images: [
-      {
-        url: "/OG.png",
-        width: 1200,
-        height: 630,
-        alt: "TPIS - Admissions Open 2026–27",
-      },
-    ],
+    url: "/",
+    siteName: `${school.name} — Admissions`,
+    title: `Admissions Open ${session} — ${school.name}`,
+    description: `CBSE-affiliated, English-medium school in Ramgarh, District Samba (J&K). Enquire online for Pre-Nursery to Class 9 for the ${session} session.`,
   },
-
   twitter: {
     card: "summary_large_image",
-    title:
-      "TPIS – Admissions Open 2026–27 | The Pathseekers International School",
-    description:
-      "CBSE Curriculum · Safe Campus · Holistic Learning · Pre-Nursery to Grade 9. Apply Now.",
-    images: ["/OG.png"],
+    title: `Admissions Open ${session} — ${school.name}`,
+    description: `Enquire online for Pre-Nursery to Class 9 at ${school.shortName}, Ramgarh, District Samba (J&K).`,
   },
-
-  // highest-quality SEO fields
-  keywords: [
-    "TPIS",
-    "The Pathseekers International School",
-    "School Admissions",
-    "Admissions 2026",
-    "Admissions 2027",
-    "Ramgarh School",
-    "Vijaypur School",
-    "JKUT Schools",
-    "CBSE Schools",
-    "Best school in Samba",
-    "Nursery admissions",
-  ],
-  authors: [{ name: "The Pathseekers International School" }],
-  robots: "index, follow",
+  robots: env.allowIndexing
+    ? { index: true, follow: true, googleBot: { index: true, follow: true, "max-image-preview": "large" } }
+    : { index: false, follow: false },
+  icons: {
+    icon: [
+      { url: "/favicon.ico", sizes: "any" },
+      { url: "/favicon-32x32.png", type: "image/png", sizes: "32x32" },
+      { url: "/favicon-16x16.png", type: "image/png", sizes: "16x16" },
+    ],
+    apple: "/apple-touch-icon.png",
+  },
+  verification: env.analytics.googleSiteVerification
+    ? { google: env.analytics.googleSiteVerification }
+    : undefined,
 };
 
-export default function RootLayout({
-  children,
-}: Readonly<{
-  children: React.ReactNode;
-}>) {
-  return (
-    <html lang="en">
-      <head>
-        {/* Mobile Chrome theme color */}
-        <meta name="theme-color" content="#0ea5e9" />
-      </head>
+export const viewport: Viewport = {
+  themeColor: "#0a1f44",
+  width: "device-width",
+  initialScale: 1,
+  colorScheme: "light",
+};
 
-      <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased`}
-      >
-        {children}
+export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
+  return (
+    <html lang="en-IN" className={`${display.variable} ${body.variable}`}>
+      <body>
+        <a
+          href="#main"
+          className="sr-only z-[60] rounded-full bg-navy-900 px-5 py-3 text-white focus:not-sr-only focus:fixed focus:left-4 focus:top-4"
+        >
+          Skip to main content
+        </a>
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: jsonLdString(schoolJsonLd()) }}
+        />
+        <SiteHeader />
+        <main id="main">{children}</main>
+        <SiteFooter />
+        <MobileActionBar />
+        <Analytics />
       </body>
     </html>
   );
