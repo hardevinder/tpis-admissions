@@ -28,9 +28,9 @@ export function Academics() {
           </ul>
         </div>
 
-        <div className="mt-14 grid gap-6 lg:grid-cols-3">
+        <div className="reveal swipe mt-10 gap-6 sm:mt-14 sm:grid lg:grid-cols-3">
           {academicStages.map((stage) => (
-            <article key={stage.name} className="reveal card group overflow-hidden">
+            <article key={stage.name} className="card group overflow-hidden transition-shadow hover:shadow-lift">
               <div className="relative aspect-[16/10] overflow-hidden">
                 <Image
                   src={stage.image}

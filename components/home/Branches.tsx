@@ -11,7 +11,7 @@ import { directionsHref, enquiryHref } from "@/lib/links";
 /** The school's two branches, each with its address, directions and a branch-specific enquiry link. */
 export function Branches() {
   return (
-    <section id="branches" aria-labelledby="branches-title" className="section">
+    <section id="branches" aria-labelledby="branches-title" className="section relative bg-gradient-to-b from-ivory via-royal-50 to-ivory">
       <div className="container-x">
         <SectionHeading
           id="branches-title"
@@ -24,7 +24,7 @@ export function Branches() {
           {school.branches.map((branch) => {
             const photo = branchImages[branch.key];
             return (
-              <li key={branch.key} className="reveal card flex flex-col overflow-hidden">
+              <li key={branch.key} className="reveal card group flex flex-col overflow-hidden transition-shadow hover:shadow-lift">
                 <div className="relative aspect-[2/1] overflow-hidden bg-navy-900">
                   {photo ? (
                     <Image
@@ -33,7 +33,7 @@ export function Branches() {
                       fill
                       sizes="(min-width: 1024px) 50vw, 100vw"
                       placeholder="blur"
-                      className="object-cover"
+                      className="object-cover transition-transform duration-700 group-hover:scale-[1.03]"
                     />
                   ) : (
                     <div className="flex h-full flex-col items-center justify-center gap-4 bg-gradient-to-br from-navy-800 to-navy-950 p-6 text-center">
@@ -42,6 +42,7 @@ export function Branches() {
                     </div>
                   )}
                 </div>
+                <div aria-hidden="true" className="crest-stripe" />
                 <div className="flex flex-1 flex-col p-6 sm:p-8">
                   <h3 className="text-2xl sm:text-3xl">{branch.name}</h3>
                   <p className="mt-1 text-sm text-muted">{school.name}</p>

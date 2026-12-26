@@ -18,6 +18,7 @@ import choirBlue from "@/public/images/life/choir-blue.webp";
 import athletics from "@/public/images/life/sports-athletics.webp";
 import cricketBatting from "@/public/images/life/sports-cricket-batting.webp";
 import morningAssembly from "@/public/images/life/morning-assembly.webp";
+import houseDrill from "@/public/images/life/house-drill.webp";
 import waterPlay from "@/public/images/life/pre-primary-water-play.webp";
 import plantation from "@/public/images/life/plantation-drive.webp";
 import greenDay1 from "@/public/images/life/green-day-1.webp";
@@ -47,6 +48,7 @@ export const images = {
   mainBuilding,
   courtyard,
   choir,
+  houseDrill,
 };
 
 /** Only photos known to show that branch. Without one, the card shows the school crest. */
@@ -70,37 +72,37 @@ export const whyChoose = [
   {
     icon: "BookOpen",
     title: "Academic Excellence",
-    text: "A CBSE curriculum taught in English with equal care for Hindi, built on regular unit tests, two terms and steady, concept-first teaching. Every Class X batch from 2021–22 to 2025–26 passed its CBSE board examination.",
+    text: "A CBSE curriculum with regular unit tests and steady, concept-first teaching.",
   },
   {
     icon: "Users",
     title: "Individual Attention",
-    text: "Teachers know their students by name, and parents are treated as partners in each child's progress.",
+    text: "Teachers know their students by name, and parents are partners in each child's progress.",
   },
   {
     icon: "GraduationCap",
     title: "Experienced Educators",
-    text: "Led by Principal Er. Manpreet Kaur (M.Tech, B.Ed), with trained primary and secondary teachers, a special educator and a counsellor and wellness teacher on staff.",
+    text: "Led by Principal Er. Manpreet Kaur (M.Tech, B.Ed), with a special educator and a counsellor on staff.",
   },
   {
     icon: "HeartHandshake",
     title: "Character Development",
-    text: "Moral education is part of the curriculum at every level, and a house system built on faith, blessing, belief and commitment shapes everyday conduct.",
+    text: "Moral education at every level, and a house system built on shared values.",
   },
   {
     icon: "Flag",
     title: "Discipline & Leadership",
-    text: "Founded by a retired senior police officer, the school prepares students with the discipline and confidence the National Defence Academy and other leadership paths demand.",
+    text: "Founded by a retired senior police officer, with discipline and confidence at its heart.",
   },
   {
     icon: "Sparkles",
     title: "Holistic Education",
-    text: "Assemblies, band, choir, dance, music, cricket, athletics and house events give every child a stage beyond the classroom.",
+    text: "Band, choir, dance, music, cricket and athletics give every child a stage.",
   },
   {
     icon: "ShieldCheck",
     title: "Student-Focused Environment",
-    text: "A safe, well-kept campus that received the Swachh Vidyalaya Puraskar 2021–22 for cleanliness, with special care for children in the early years.",
+    text: "Recognised with the Swachh Vidyalaya Puraskar 2021–22 for cleanliness, with special care in the early years.",
   },
 ] as const;
 
@@ -167,21 +169,8 @@ export const curriculumHighlights = [
   "Smart-class teaching and a dedicated computer lab",
 ] as const;
 
+/** The first one is shown largest. */
 export const facilities = [
-  {
-    icon: "Presentation",
-    title: "Smart Classrooms",
-    text: "Interactive smart-board lessons that bring subjects such as science to life.",
-    image: smartClass,
-    alt: "Smart-board science lesson in a TPIS classroom",
-  },
-  {
-    icon: "Laptop",
-    title: "Computer Lab",
-    text: "Hands-on computer education with internet access, part of the school's four laboratories.",
-    image: computerLab,
-    alt: "Students at desktop computers in the computer lab",
-  },
   {
     icon: "Trees",
     title: "Playground & Sports Field",
@@ -204,11 +193,25 @@ export const facilities = [
     alt: "Landscaped garden with children's play equipment at TPIS",
   },
   {
+    icon: "Laptop",
+    title: "Computer Lab",
+    text: "Hands-on computer education with internet access, part of the school's four laboratories.",
+    image: computerLab,
+    alt: "Students at desktop computers in the computer lab",
+  },
+  {
     icon: "Handshake",
     title: "Welcoming Reception",
     text: "A friendly front office where parents can meet the admission team.",
     image: reception,
     alt: "TPIS reception and visitors' lounge",
+  },
+  {
+    icon: "Presentation",
+    title: "Smart Classrooms",
+    text: "Interactive smart-board lessons that bring subjects such as science to life.",
+    image: smartClass,
+    alt: "Smart-board science lesson in a TPIS classroom",
   },
 ] as const;
 

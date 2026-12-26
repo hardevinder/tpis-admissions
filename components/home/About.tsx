@@ -77,9 +77,9 @@ export function About() {
             <span className="sr-only">(opens in a new tab)</span>
           </a>
         </div>
-        <ol className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+        <ol className="reveal swipe mt-8 gap-5 sm:grid sm:grid-cols-2 lg:grid-cols-4">
           {legacy.map((item) => (
-            <li key={item.year} className="reveal card relative p-5 sm:p-6">
+            <li key={item.year} className="card relative overflow-hidden border-t-4 border-t-saffron-500 p-5 sm:p-6">
               <span className="font-display text-2xl sm:text-3xl text-saffron-600">{item.year}</span>
               <h4 className="mt-1 font-sans text-base sm:mt-3 font-semibold text-navy-900">{item.title}</h4>
               <p className="mt-2 text-sm leading-relaxed text-muted">{item.text}</p>

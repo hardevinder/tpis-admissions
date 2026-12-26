@@ -36,19 +36,19 @@ export function Gallery() {
 
   return (
     <>
-      <ul className="mt-10 grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 lg:grid-cols-4">
+      <ul className="mt-10 grid auto-rows-[7.5rem] grid-flow-dense grid-cols-2 gap-3 sm:auto-rows-[11rem] sm:grid-cols-3 sm:gap-4 lg:auto-rows-[13rem] lg:grid-cols-4">
         {items.map((item, i) => (
-          <li key={item.src.src}>
+          <li key={item.src.src} className={i === 0 ? "col-span-2 row-span-2" : i === 5 ? "col-span-2" : ""}>
             <button
               type="button"
               onClick={() => openAt(i)}
-              className="group relative block aspect-[4/3] w-full overflow-hidden rounded-xl bg-sand text-left"
+              className="group relative block h-full w-full overflow-hidden rounded-xl bg-sand text-left"
             >
               <Image
                 src={item.src}
                 alt={item.alt}
                 fill
-                sizes="(min-width: 1024px) 25vw, (min-width: 640px) 33vw, 50vw"
+                sizes={i === 0 || i === 5 ? "(min-width: 1024px) 50vw, (min-width: 640px) 66vw, 100vw" : "(min-width: 1024px) 25vw, (min-width: 640px) 33vw, 50vw"}
                 placeholder="blur"
                 className="object-cover transition-transform duration-500 group-hover:scale-[1.03]"
               />

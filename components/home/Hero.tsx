@@ -14,7 +14,7 @@ export function Hero() {
       <div aria-hidden="true" className="absolute -right-40 -top-40 -z-10 h-[36rem] w-[36rem] rounded-full bg-saffron-100/70 blur-3xl" />
       <div aria-hidden="true" className="absolute -bottom-52 -left-40 -z-10 h-[30rem] w-[30rem] rounded-full bg-royal-100/70 blur-3xl" />
 
-      <div className="container-x grid items-center gap-10 pb-24 pt-8 sm:pb-28 sm:pt-12 lg:grid-cols-[1fr_1.05fr] lg:gap-14 lg:pb-32 lg:pt-16">
+      <div className="container-x grid items-center gap-7 pb-20 sm:gap-10 sm:pb-28 sm:pt-12 lg:grid-cols-[1fr_1.12fr] lg:gap-14 lg:pb-32 lg:pt-16">
         <div className="animate-fade-up">
           {admissionSession.isOpen && (
             <p className="inline-flex items-center gap-2 rounded-full bg-navy-900 px-4 py-2 text-xs font-semibold uppercase tracking-[0.14em] text-white">
@@ -58,8 +58,10 @@ export function Hero() {
           </p>
         </div>
 
-        <div className="relative sm:pb-24">
-          <div className="relative aspect-[3/2] overflow-hidden rounded-[2rem] shadow-lift">
+        <div className="relative max-lg:order-first max-sm:-mx-5 sm:pb-24">
+          <div aria-hidden="true" className="absolute -right-5 -top-5 hidden h-40 w-40 rounded-[2rem] bg-saffron-500 sm:block" />
+          <div aria-hidden="true" className="absolute bottom-16 right-10 hidden h-28 w-28 rounded-full bg-royal-600 sm:block" />
+          <div className="relative aspect-[16/10] overflow-hidden rounded-b-[2rem] shadow-lift sm:aspect-[2/1] sm:rounded-[2rem] lg:aspect-[3/2]">
             <Image
               src={images.studentsWelcome}
               alt="Smiling students in school uniform waving on the Pathseekers playground"
