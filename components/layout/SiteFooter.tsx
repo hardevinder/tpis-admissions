@@ -7,7 +7,7 @@ import { navLinks } from "@/config/content";
 import { admissionSession, school } from "@/config/school";
 import { TrackedLink } from "@/components/analytics/TrackedLink";
 import { FacebookIcon, InstagramIcon, XIcon, YoutubeIcon } from "@/components/ui/SocialIcons";
-import { ENQUIRY_PATH, landlineHref, mailHref, telHref } from "@/lib/links";
+import { ENQUIRY_PATH, mailHref, telHref } from "@/lib/links";
 
 const socials = [
   { href: school.social.facebook, label: "Facebook", Icon: FacebookIcon },
@@ -17,7 +17,6 @@ const socials = [
 ];
 
 export function SiteFooter() {
-  const { address } = school;
   return (
     <footer className="bg-navy-950 pb-28 text-white/75 md:pb-0">
       <div className="container-x grid gap-12 py-16 lg:grid-cols-[1.4fr_1fr_1fr_1.2fr] lg:gap-10">
@@ -31,7 +30,7 @@ export function SiteFooter() {
             </span>
           </Link>
           <p className="mt-5 max-w-sm text-sm leading-relaxed">
-            A CBSE-affiliated, English-medium, co-educational school in Ramgarh, District Samba.
+            A CBSE-affiliated, English-medium, co-educational school with branches at Ramgarh and Vijaypur, District Samba.
             <span className="mt-2 block italic text-gold-300">“{school.motto}”</span>
           </p>
           <ul className="mt-6 flex gap-3" aria-label="School social media">
@@ -109,23 +108,25 @@ export function SiteFooter() {
         <address className="not-italic">
           <h2 className="font-sans text-sm font-semibold uppercase tracking-[0.18em] text-white">Contact</h2>
           <ul className="mt-5 grid gap-4 text-sm">
-            <li className="flex gap-3">
-              <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-gold-300" aria-hidden="true" />
-              <span>
-                {address.street}, {address.locality}, District {address.district}, {address.region} {address.postalCode}
-              </span>
-            </li>
+            {school.branches.map((branch) => (
+              <li key={branch.key} className="flex gap-3">
+                <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-gold-300" aria-hidden="true" />
+                <span>
+                  <span className="block font-semibold text-white">{branch.name}</span>
+                  {branch.address}
+                  <br />
+                  <a href={`tel:${branch.phone}`} className="inline-block py-1 hover:text-white">
+                    {branch.phoneDisplay}
+                  </a>
+                </span>
+              </li>
+            ))}
             <li className="flex gap-3">
               <Phone className="mt-0.5 h-4 w-4 shrink-0 text-gold-300" aria-hidden="true" />
               <span>
                 <TrackedLink href={telHref} event="phone_click" location="footer" className="inline-block py-1 hover:text-white">
                   {school.contact.phoneDisplay}
                 </TrackedLink>
-                <br />
-                <a href={landlineHref} className="inline-block py-1 hover:text-white">
-                  {school.contact.landlineDisplay}
-                </a>{" "}
-                (Ramgarh)
               </span>
             </li>
             <li className="flex gap-3">

@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import {
+  useCallback,
   useEffect,
   useId,
   useRef,
@@ -21,7 +22,9 @@ import {
   GENDER_OPTIONS,
   dobBounds,
   emptyEnquiry,
+  fetchBranches,
   normaliseMobile,
+  requestedBranch,
   submitEnquiry,
   toPayload,
   validateEnquiry,
@@ -31,11 +34,13 @@ import {
   type EnquiryFormValues,
 } from "@/lib/enquiry";
 import { telHref } from "@/lib/links";
+import { BranchField, type BranchState } from "./BranchField";
 
 /** Submissions faster than this are almost certainly automated. */
 const MIN_FILL_MS = 2500;
 
 const FIELD_ORDER: EnquiryField[] = [
+  "branch_id",
   "student_name",
   "class_interested",
   "dob",
@@ -59,6 +64,8 @@ export function EnquiryForm() {
   const [status, setStatus] = useState<Status>("idle");
   const [submitError, setSubmitError] = useState<string | null>(null);
   const [submittedName, setSubmittedName] = useState("");
+  const [submittedBranch, setSubmittedBranch] = useState("");
+  const [branchState, setBranchState] = useState<BranchState>({ status: "loading" });
 
   const inFlight = useRef(false);
   const startedAt = useRef<number>(0);
@@ -71,6 +78,31 @@ export function EnquiryForm() {
     startedAt.current = Date.now();
     track("enquiry_form_open", { location: "enquiry_page" });
   }, []);
+
+  const loadBranches = useCallback(async () => {
+    try {
+      const branches = await fetchBranches();
+      setBranchState({ status: "ready", branches });
+      setValues((prev) => {
+        // One branch needs no decision; a choice that is no longer offered is cleared.
+        if (branches.length === 1) return { ...prev, branch_id: String(branches[0].id) };
+        if (branches.some((b) => String(b.id) === prev.branch_id)) return prev;
+        // Nothing chosen yet: use the branch whose "Enquire" link brought the parent here.
+        const requested = prev.branch_id ? undefined : requestedBranch(branches, window.location.search);
+        return { ...prev, branch_id: requested ? String(requested.id) : "" };
+      });
+    } catch {
+      setBranchState({ status: "error" });
+    }
+  }, []);
+
+  useEffect(() => {
+    // State is only set after the request settles.
+    // eslint-disable-next-line react-hooks/set-state-in-effect
+    void loadBranches();
+  }, [loadBranches]);
+
+  const branches = branchState.status === "ready" ? branchState.branches : [];
 
   useEffect(() => {
     if (status === "success") successRef.current?.focus();
@@ -102,7 +134,8 @@ export function EnquiryForm() {
     if (inFlight.current) return;
     setSubmitError(null);
 
-    const nextErrors = validateEnquiry(values);
+    const nextErrors = validateEnquiry(values, branches);
+    if (branchState.status !== "ready") nextErrors.branch_id = "Please wait for the branches to load, then choose one.";
     setErrors(nextErrors);
     setConsentError(!consent);
 
@@ -130,13 +163,17 @@ export function EnquiryForm() {
     if (result.ok) {
       track("enquiry_submit_success", { class_interested: values.class_interested, location: "enquiry_page" });
       setSubmittedName(values.student_name.trim());
-      setValues(emptyEnquiry);
+      setSubmittedBranch(branches.find((b) => String(b.id) === values.branch_id)?.name ?? "");
+      // Keep the branch: a second child usually goes to the same one.
+      setValues({ ...emptyEnquiry, branch_id: values.branch_id });
       setConsent(false);
       setStatus("success");
       window.scrollTo({ top: 0, behavior: "smooth" });
     } else {
       setStatus("idle");
       setSubmitError(result.message);
+      // The chosen branch may have been closed while the form was open.
+      if (result.kind === "validation") void loadBranches();
       requestAnimationFrame(() => errorSummaryRef.current?.focus());
     }
   };
@@ -146,6 +183,7 @@ export function EnquiryForm() {
       <SuccessPanel
         headingRef={successRef}
         studentName={submittedName}
+        branchName={submittedBranch}
         onReset={() => {
           setStatus("idle");
           setErrors({});
@@ -207,7 +245,29 @@ export function EnquiryForm() {
         )}
       </div>
 
-      <Fieldset legend="About the student" step={1}>
+      {(branchState.status !== "ready" || branches.length > 0) && (
+        <Fieldset legend="Choose a school branch" step={1} required>
+          <div className="sm:col-span-2">
+            <BranchField
+              id={fieldId("branch_id")}
+              state={branchState}
+              value={values.branch_id}
+              error={errors.branch_id}
+              disabled={submitting}
+              onChange={(branch_id) => {
+                setValues((prev) => ({ ...prev, branch_id }));
+                setErrors((prev) => ({ ...prev, branch_id: undefined }));
+              }}
+              onRetry={() => {
+                setBranchState({ status: "loading" });
+                void loadBranches();
+              }}
+            />
+          </div>
+        </Fieldset>
+      )}
+
+      <Fieldset legend="About the student" step={2}>
         <div className="sm:col-span-2">
           <Field id={fieldId("student_name")} label="Student's full name" required error={errors.student_name}>
             <input
@@ -253,7 +313,7 @@ export function EnquiryForm() {
         </Field>
       </Fieldset>
 
-      <Fieldset legend="Parent / guardian & contact" step={2}>
+      <Fieldset legend="Parent / guardian & contact" step={3}>
         <Field id={fieldId("father_name")} label="Father's name" error={errors.father_name}>
           <input {...inputProps("father_name")} type="text" autoComplete="off" autoCapitalize="words" />
         </Field>
@@ -291,7 +351,7 @@ export function EnquiryForm() {
         </div>
       </Fieldset>
 
-      <Fieldset legend="Anything else?" step={3}>
+      <Fieldset legend="Anything else?" step={4}>
         <div className="sm:col-span-2">
           <Field
             id={fieldId("remarks")}
@@ -394,14 +454,34 @@ function inputClass(invalid: boolean) {
   }`;
 }
 
-function Fieldset({ legend, step, children }: { legend: string; step: number; children: ReactNode }) {
+function Fieldset({
+  legend,
+  step,
+  required,
+  children,
+}: {
+  legend: string;
+  step: number;
+  required?: boolean;
+  children: ReactNode;
+}) {
   return (
     <fieldset>
       <legend className="flex items-center gap-3 font-display text-xl text-navy-900">
         <span className="inline-flex h-8 w-8 items-center justify-center rounded-full bg-navy-900 font-sans text-sm font-semibold text-white">
           {step}
         </span>
-        {legend}
+        <span>
+          {legend}
+          {required && (
+            <>
+              <span className="ml-1 text-crest-red" aria-hidden="true">
+                *
+              </span>
+              <span className="sr-only"> (required)</span>
+            </>
+          )}
+        </span>
       </legend>
       <div className="mt-5 grid gap-5 sm:grid-cols-2">{children}</div>
     </fieldset>
@@ -453,10 +533,12 @@ function Field({
 function SuccessPanel({
   headingRef,
   studentName,
+  branchName,
   onReset,
 }: {
   headingRef: RefObject<HTMLHeadingElement | null>;
   studentName: string;
+  branchName: string;
   onReset: () => void;
 }) {
   return (
@@ -469,7 +551,7 @@ function SuccessPanel({
       </h2>
       <p className="mx-auto mt-4 max-w-lg text-base leading-relaxed text-muted sm:text-lg">
         We&apos;ve received the admission enquiry{studentName ? ` for ${studentName}` : ""} for the{" "}
-        {admissionSession.label} session at {school.name}.
+        {admissionSession.label} session at {school.name}{branchName ? `, ${branchName}` : ""}.
       </p>
 
       <div className="mx-auto mt-8 max-w-lg rounded-2xl bg-sand/70 p-6 text-left">

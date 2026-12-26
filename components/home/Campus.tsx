@@ -13,36 +13,37 @@ export function Campus() {
           id="campus-title"
           eyebrow="Campus & facilities"
           title="Room to learn, room to play"
-          intro={`Our Ramgarh campus spans ${school.campus.areaSqM.toLocaleString("en-IN")} sq m, with ${school.campus.classrooms} classrooms, ${school.campus.labs} laboratories including a computer lab, and open fields for sport.`}
+          intro={`Our Ramgarh branch spans ${school.campus.areaSqM.toLocaleString("en-IN")} sq m, with ${school.campus.classrooms} classrooms, ${school.campus.labs} laboratories including a computer lab, and open fields for sport.`}
         />
-        <ul className="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-          {facilities.map((f) => (
-            <li key={f.title} className="reveal card group overflow-hidden">
-              <div className="relative aspect-[3/2] overflow-hidden">
-                <Image
-                  src={f.image}
-                  alt={f.alt}
-                  fill
-                  sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
-                  placeholder="blur"
-                  className="object-cover transition-transform duration-700 group-hover:scale-[1.03]"
-                />
-              </div>
-              <div className="flex gap-4 p-6">
-                <span className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-royal-50 text-royal-600">
-                  <Icon name={f.icon} className="h-5 w-5" />
-                </span>
-                <div>
-                  <h3 className="font-sans text-lg font-semibold">{f.title}</h3>
-                  <p className="mt-1.5 text-[0.95rem] leading-relaxed text-muted">{f.text}</p>
-                </div>
+        <ul className="reveal swipe mt-10 gap-4 sm:mt-14 sm:grid sm:auto-rows-[15rem] sm:grid-cols-2 lg:auto-rows-[17rem] lg:grid-cols-3">
+          {facilities.map((f, i) => (
+            <li
+              key={f.title}
+              className={`group relative isolate flex min-h-72 items-end overflow-hidden rounded-2xl bg-navy-900 shadow-soft sm:min-h-0 ${
+                i === 0 ? "sm:col-span-2 sm:row-span-2" : i === facilities.length - 1 ? "sm:max-lg:col-span-2" : ""
+              }`}
+            >
+              <Image
+                src={f.image}
+                alt={f.alt}
+                fill
+                sizes={i === 0 ? "(min-width: 1024px) 66vw, 100vw" : "(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 82vw"}
+                placeholder="blur"
+                className="-z-10 object-cover transition-transform duration-700 group-hover:scale-[1.04]"
+              />
+              <div className="w-full bg-gradient-to-t from-navy-950 via-navy-950/75 to-transparent p-5 pt-14 text-white">
+                <h3 className={`flex items-center gap-2.5 font-sans font-semibold text-white ${i === 0 ? "text-lg sm:text-2xl" : "text-lg"}`}>
+                  <Icon name={f.icon} className="h-5 w-5 shrink-0 text-gold-300" />
+                  {f.title}
+                </h3>
+                <p className="mt-1.5 max-w-md text-sm leading-relaxed text-white/85">{f.text}</p>
               </div>
             </li>
           ))}
         </ul>
         <p className="mt-8 text-sm text-muted">
-          Campus figures are from the school&apos;s CBSE public disclosure. For transport and other services, please ask
-          the admission office.
+          Campus figures are for the Ramgarh branch, from the school&apos;s CBSE public disclosure. For facilities at
+          Vijaypur, transport and other services, please ask the admission office.
         </p>
       </div>
     </section>

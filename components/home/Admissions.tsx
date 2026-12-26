@@ -1,4 +1,4 @@
-import { ArrowRight, CalendarCheck, ClipboardList, FileText, Info, PhoneCall } from "lucide-react";
+import { ArrowRight, CalendarCheck, ClipboardList, FileText, Info, PhoneCall, Plus } from "lucide-react";
 
 import { admissionSteps, documents } from "@/config/content";
 import { admissionSession, ageCriteria, enquiryClassRange, school } from "@/config/school";
@@ -136,13 +136,22 @@ export function Admissions() {
             id="documents-title"
             eyebrow="Documents required"
             title="Keep these documents ready"
-            intro="As listed in the school's admission instructions."
+            intro="As listed in the school's admission instructions. Open the list for your child's class."
           />
-          <div className="mt-12 grid gap-6 lg:grid-cols-2">
+          <div className="mt-12 grid items-start gap-4 lg:grid-cols-2 lg:gap-6">
             {[documents.earlyYears, documents.classOneOnwards].map((group) => (
-              <article key={group.title} className="reveal card p-6 sm:p-8">
-                <h3 className="text-2xl">{group.title}</h3>
-                <ul className="mt-5 grid gap-2.5">
+              <details key={group.title} className="reveal card group">
+                <summary className="flex cursor-pointer items-center justify-between gap-4 rounded-2xl p-6 sm:px-8">
+                  <h3 className="text-2xl">
+                    {group.title}
+                    <span className="mt-1 block font-sans text-sm text-muted">{group.items.length} documents</span>
+                  </h3>
+                  <Plus
+                    className="h-6 w-6 shrink-0 text-saffron-600 transition-transform duration-200 group-open:rotate-45"
+                    aria-hidden="true"
+                  />
+                </summary>
+                <ul className="grid gap-2.5 px-6 pb-6 sm:px-8 sm:pb-8">
                   {group.items.map((d) => (
                     <li key={d} className="flex gap-3 text-[0.95rem] text-ink">
                       <span aria-hidden="true" className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-saffron-500" />
@@ -150,7 +159,7 @@ export function Admissions() {
                     </li>
                   ))}
                 </ul>
-              </article>
+              </details>
             ))}
           </div>
           <p className="reveal mt-6 flex gap-2 text-sm leading-relaxed text-muted">

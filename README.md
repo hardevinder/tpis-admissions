@@ -1,6 +1,6 @@
 # The Pathseekers International School — Admissions Portal
 
-Admissions website and online enquiry form for **The Pathseekers International School (TPIS)**, Ramgarh, District Samba, Jammu & Kashmir.
+Admissions website and online enquiry form for **The Pathseekers International School (TPIS)**, one school with two branches at Ramgarh and Vijaypur, Jammu & Kashmir.
 
 - Live portal: https://tpis-admissions.edubridgeerp.in
 - Official school website: https://thepathseekers.com/
@@ -12,12 +12,12 @@ Built with Next.js 16 (App Router), React 19, TypeScript and Tailwind CSS 4.
 
 | Route | Purpose |
 | --- | --- |
-| `/` | Admissions landing page (hero, about, academics, campus, houses, gallery, process, documents, FAQs, contact) |
+| `/` | Admissions landing page (hero, branches, about, academics, campus, houses, gallery, process, documents, FAQs, contact) |
 | `/enquiry` | Admission enquiry form |
 | `/privacy` | Privacy notice for enquiry data |
 | `/sitemap.xml`, `/robots.txt`, `/manifest.webmanifest` | SEO / PWA metadata |
 | `/opengraph-image`, `/twitter-image` | 1200×630 social sharing image (generated at build) |
-| `/api/mock-enquiry` | **Development-only** stand-in for the ERP API (404 in production) |
+| `/api/mock-enquiry`, `/api/mock-enquiry/branches` | **Development-only** stand-in for the ERP API (404 in production) |
 
 ## Project structure
 
@@ -35,7 +35,7 @@ lib/enquiry.ts        API contract, validation, submission
 lib/analytics.ts      privacy-safe event tracking
 lib/structured-data.ts schema.org JSON-LD
 public/images/        optimised WebP photos (campus, life, houses, people, brand)
-public/videos/        hero loop (720p, muted) + full school film (on demand)
+public/videos/        campus tour (720×1280) and school film, both loaded only on play
 assets/og/            source images for the generated social image
 ```
 
@@ -66,9 +66,11 @@ npm run build
 npm start         # production server on 127.0.0.1:4566
 ```
 
-## Enquiry API contract (unchanged)
+## Enquiry API contract
 
-The browser posts JSON with exactly these keys: `student_name, father_name, mother_name, phone, email, address, class_interested, dob, gender, previous_school, remarks`.
+The form first loads the branches from `GET {enquiry URL}/branches` (`{ branches: [{ id, name }] }`, the active `InstitutionBranches` in the ERP). A branch is required and its numeric id always comes from the ERP. `/enquiry?branch=ramgarh` or `?branch=vijaypur` (the "Enquire" buttons on the branch cards) preselects the ERP branch whose name contains that place name; if none or several match, the parent chooses. If the ERP has no active branch the question is hidden. **The ERP backend with this endpoint must be deployed before this website**, otherwise the form cannot load branches.
+
+The browser posts JSON with exactly these keys: `branch_id` (numeric ERP id), `student_name, father_name, mother_name, phone, email, address, class_interested, dob, gender, previous_school, remarks`.
 `phone` is sent as `+91XXXXXXXXXX`; `class_interested` uses the ERP values `Pre-Nursery, Nursery, LKG, UKG, 1st … 9th`; optional fields are sent as `""`. Success is shown only for a 2xx response that does not contain `success: false`.
 
 ## Recommended backend hardening (EduBridge ERP)
@@ -90,11 +92,11 @@ See the comments marked `CONFIRM` in `config/school.ts`:
 2. Classes offered — the official site says Nursery to Grade XII; this portal takes enquiries for Pre-Nursery to Class 9 (as before). Should Classes 10–12 be added (requires ERP class values)?
 3. Age criteria — reference date (e.g. 31 March) and Pre-Nursery/LKG ages (not in the official table).
 4. Office hours (Mon–Sat, 9 AM–4 PM) — carried over from the previous portal; not on the official site.
-5. Vijaypur — listed on the official site as an office; confirm whether it is a separate campus.
+5. Vijaypur — PIN code, a photo of the branch, its classes, facilities and CBSE affiliation status. (The official site lists it as an office.)
 6. Admission test applicability for early-years classes and admission timeline for 2027–28.
 7. Principal's message — the official principal page body is identical to the Chairman's message; a fresh, signed message and a higher-resolution photo are recommended.
 8. Transport and boarding — "day-cum-boarding" is mentioned on the official site but no details are published; omitted here.
-9. Use of photos — all photos are from the school's own website and campus film; confirm consent for images of students.
+9. Use of photos — photos are from the school's own website, campus film and marketing folder; confirm consent for images of students.
 
 ## Deployment (when approved)
 

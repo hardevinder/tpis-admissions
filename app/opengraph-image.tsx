@@ -4,7 +4,7 @@ import { ImageResponse } from "next/og";
 
 import { admissionSession, school } from "@/config/school";
 
-export const alt = `Admissions Open ${admissionSession.label} — ${school.name}, Ramgarh, District Samba, J&K`;
+export const alt = `Admissions Open ${admissionSession.label} — ${school.name}, ${school.locationLabel}`;
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -60,7 +60,7 @@ export default async function OpenGraphImage() {
             {`CBSE Affiliated · English Medium · Pre-Nursery to Class 9`}
           </div>
           <div style={{ display: "flex", marginTop: 10, color: "rgba(255,255,255,0.7)", fontSize: 24 }}>
-            {"Ramgarh, District Samba, Jammu & Kashmir"}
+            {school.locationLabel}
           </div>
         </div>
         <div style={{ position: "absolute", left: 0, right: 0, bottom: 0, height: 10, display: "flex" }}>

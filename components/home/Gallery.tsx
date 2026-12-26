@@ -1,26 +1,15 @@
 "use client";
 
 import Image from "next/image";
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { ChevronLeft, ChevronRight, Expand, X } from "lucide-react";
 
-import { gallery, type GalleryCategory } from "@/config/content";
-
-const CATEGORIES: ("All" | GalleryCategory)[] = ["All", "Campus", "Academics", "Cultural", "Sports", "Early Years"];
-const INITIAL_COUNT = 12;
+import { gallery as items } from "@/config/content";
 
 export function Gallery() {
-  const [category, setCategory] = useState<(typeof CATEGORIES)[number]>("All");
-  const [showAll, setShowAll] = useState(false);
   const [active, setActive] = useState<number | null>(null);
   const dialogRef = useRef<HTMLDialogElement>(null);
   const touchX = useRef<number | null>(null);
-
-  const items = useMemo(
-    () => (category === "All" ? gallery : gallery.filter((g) => g.category === category)),
-    [category],
-  );
-  const visible = showAll ? items : items.slice(0, INITIAL_COUNT);
 
   const openAt = (index: number) => {
     setActive(index);
@@ -29,7 +18,7 @@ export function Gallery() {
   const close = () => dialogRef.current?.close();
   const step = useCallback(
     (delta: number) => setActive((i) => (i === null ? i : (i + delta + items.length) % items.length)),
-    [items.length],
+    [],
   );
 
   useEffect(() => {
@@ -47,40 +36,19 @@ export function Gallery() {
 
   return (
     <>
-      <div role="group" aria-label="Filter photos" className="reveal mt-10 flex gap-2 overflow-x-auto pb-2 [scrollbar-width:none]">
-        {CATEGORIES.map((c) => (
-          <button
-            key={c}
-            type="button"
-            aria-pressed={category === c}
-            onClick={() => {
-              setCategory(c);
-              setShowAll(false);
-            }}
-            className={`min-h-10 shrink-0 rounded-full border px-4 text-sm font-medium transition-colors ${
-              category === c
-                ? "border-navy-900 bg-navy-900 text-white"
-                : "border-line bg-white text-navy-900 hover:border-navy-900/40"
-            }`}
-          >
-            {c}
-          </button>
-        ))}
-      </div>
-
-      <ul className="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 lg:grid-cols-4">
-        {visible.map((item, i) => (
-          <li key={item.src.src}>
+      <ul className="mt-10 grid auto-rows-[7.5rem] grid-flow-dense grid-cols-2 gap-3 sm:auto-rows-[11rem] sm:grid-cols-3 sm:gap-4 lg:auto-rows-[13rem] lg:grid-cols-4">
+        {items.map((item, i) => (
+          <li key={item.src.src} className={i === 0 ? "col-span-2 row-span-2" : i === 5 ? "col-span-2" : ""}>
             <button
               type="button"
               onClick={() => openAt(i)}
-              className="group relative block aspect-[4/3] w-full overflow-hidden rounded-xl bg-sand text-left"
+              className="group relative block h-full w-full overflow-hidden rounded-xl bg-sand text-left"
             >
               <Image
                 src={item.src}
                 alt={item.alt}
                 fill
-                sizes="(min-width: 1024px) 25vw, (min-width: 640px) 33vw, 50vw"
+                sizes={i === 0 || i === 5 ? "(min-width: 1024px) 50vw, (min-width: 640px) 66vw, 100vw" : "(min-width: 1024px) 25vw, (min-width: 640px) 33vw, 50vw"}
                 placeholder="blur"
                 className="object-cover transition-transform duration-500 group-hover:scale-[1.03]"
               />
@@ -93,14 +61,6 @@ export function Gallery() {
           </li>
         ))}
       </ul>
-
-      {items.length > INITIAL_COUNT && (
-        <div className="mt-6 text-center">
-          <button type="button" className="btn-outline" onClick={() => setShowAll((v) => !v)} aria-expanded={showAll}>
-            {showAll ? "Show fewer photos" : `Show all ${items.length} photos`}
-          </button>
-        </div>
-      )}
 
       <dialog
         ref={dialogRef}

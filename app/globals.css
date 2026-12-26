@@ -117,7 +117,7 @@
   }
 
   .section {
-    @apply py-16 sm:py-20 lg:py-28;
+    @apply py-14 sm:py-20 lg:py-28;
   }
 
   .eyebrow {
@@ -155,6 +155,27 @@
 
   .card {
     @apply rounded-2xl border border-line bg-white shadow-soft;
+  }
+
+  /* Phones: a sideways swipe row with the next card peeking in. Larger screens: add a grid utility. */
+  .swipe {
+    @apply max-sm:-mx-5 max-sm:flex max-sm:snap-x max-sm:snap-mandatory max-sm:gap-4 max-sm:overflow-x-auto max-sm:scroll-px-5 max-sm:px-5 max-sm:pb-4;
+  }
+
+  .swipe > * {
+    @apply max-sm:w-[82%] max-sm:shrink-0 max-sm:snap-start;
+  }
+
+  /* The four crest colours. */
+  .crest-stripe {
+    @apply h-1.5;
+    background: linear-gradient(
+      90deg,
+      var(--color-saffron-500) 25%,
+      var(--color-gold-300) 25% 50%,
+      var(--color-leaf-600) 50% 75%,
+      var(--color-royal-600) 75%
+    );
   }
 
   .link-underline {

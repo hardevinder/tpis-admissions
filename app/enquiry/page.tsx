@@ -15,7 +15,7 @@ const session = admissionSession.label;
 
 export const metadata: Metadata = {
   title: `Admission Enquiry Form ${session}`,
-  description: `Submit an online admission enquiry for ${enquiryClassRange} at ${school.name}, Ramgarh, District Samba (J&K), for the ${session} session. The admission office will call you back.`,
+  description: `Submit an online admission enquiry for ${enquiryClassRange} at the Ramgarh or Vijaypur branch of ${school.name} for the ${session} session. The admission office will call you back.`,
   alternates: { canonical: "/enquiry" },
   openGraph: {
     url: "/enquiry",
@@ -65,7 +65,7 @@ export default function EnquiryPage() {
           <p className="eyebrow eyebrow-light mt-8">Admissions Open {session}</p>
           <h1 className="mt-4 max-w-3xl text-4xl leading-tight text-white sm:text-5xl">Admission Enquiry Form</h1>
           <p className="mt-4 max-w-2xl text-base text-white/80 sm:text-lg">
-            Tell us a little about your child and how to reach you. It takes about two minutes, and our admission office
+            Choose a branch, tell us a little about your child and how to reach you. It takes about two minutes, and our admission office
             will call you back to guide you through the next steps for {enquiryClassRange}.
           </p>
         </div>
@@ -100,7 +100,7 @@ export default function EnquiryPage() {
               <div className="relative aspect-[16/9]">
                 <Image
                   src={images.mainBuilding}
-                  alt="The Pathseekers International School campus in Ramgarh"
+                  alt="The Pathseekers International School building at the Ramgarh branch"
                   fill
                   sizes="360px"
                   placeholder="blur"
@@ -108,7 +108,7 @@ export default function EnquiryPage() {
                 />
               </div>
               <div className="p-6">
-                <h2 className="font-sans text-base font-semibold">Prefer to talk?</h2>
+                <h2 className="font-sans text-base font-semibold text-white">Prefer to talk?</h2>
                 <p className="mt-1 text-sm text-white/70">Call or WhatsApp the admission office.</p>
                 <div className="mt-4 grid gap-2">
                   <TrackedLink href={telHref} event="phone_click" location="enquiry_aside" className="btn-primary min-h-11 py-2 text-sm">

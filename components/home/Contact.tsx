@@ -1,14 +1,14 @@
-import { Clock, Mail, MapPin, Navigation, Phone } from "lucide-react";
+import { Clock, Mail, MapPin, Phone } from "lucide-react";
 
 import { features, school } from "@/config/school";
 import { TrackedLink } from "@/components/analytics/TrackedLink";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { WhatsAppIcon } from "@/components/ui/SocialIcons";
-import { landlineHref, mailHref, mapsSearchHref, telHref, whatsappHref } from "@/lib/links";
+import { mailHref, telHref, whatsappHref } from "@/lib/links";
 import { MapEmbed } from "./MapEmbed";
 
 export function Contact() {
-  const { address, contact, vijaypurOffice } = school;
+  const { branches, contact } = school;
   return (
     <section id="contact" aria-labelledby="contact-title" className="section bg-sand/60">
       <div className="container-x grid gap-10 lg:grid-cols-2 lg:gap-14">
@@ -16,8 +16,8 @@ export function Contact() {
           <SectionHeading
             id="contact-title"
             eyebrow="Contact & location"
-            title="Visit us in Ramgarh"
-            intro="Parents are welcome to call, message or visit the campus. Our admission office will be glad to show you around."
+            title="Visit us in Ramgarh or Vijaypur"
+            intro="Parents are welcome to call, message or visit either branch. Our admission office will be glad to show you around."
           />
 
           <div className="reveal mt-8 grid gap-4 sm:grid-cols-2">
@@ -45,43 +45,26 @@ export function Contact() {
           </div>
 
           <address className="reveal mt-8 grid gap-6 not-italic">
-            <div className="flex gap-4">
-              <MapPin className="mt-1 h-5 w-5 shrink-0 text-saffron-600" aria-hidden="true" />
-              <div>
-                <h3 className="font-sans text-base font-semibold text-navy-900">Ramgarh Campus</h3>
-                <p className="mt-1 text-[0.95rem] leading-relaxed text-muted">
-                  {address.street}, {address.locality}, District {address.district}, {address.region} – {address.postalCode}
-                </p>
-                <p className="mt-1 text-[0.95rem] text-muted">
-                  Landline:{" "}
-                  <a href={landlineHref} className="link-underline text-navy-900">
-                    {contact.landlineDisplay}
-                  </a>
-                </p>
-                <a
-                  href={mapsSearchHref}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="link-underline mt-2 inline-flex items-center gap-1.5 text-sm font-semibold text-navy-900"
-                >
-                  <Navigation className="h-4 w-4" aria-hidden="true" /> Get directions
-                  <span className="sr-only">(opens in a new tab)</span>
-                </a>
+            {branches.map((branch) => (
+              <div key={branch.key} className="flex gap-4">
+                <MapPin className="mt-1 h-5 w-5 shrink-0 text-saffron-600" aria-hidden="true" />
+                <div>
+                  <h3 className="font-sans text-base font-semibold text-navy-900">{branch.name}</h3>
+                  <p className="mt-1 text-[0.95rem] leading-relaxed text-muted">{branch.address}</p>
+                  <p className="mt-1 text-[0.95rem] text-muted">
+                    Phone:{" "}
+                    <a href={`tel:${branch.phone}`} className="link-underline inline-block py-1 text-navy-900">
+                      {branch.phoneDisplay}
+                    </a>
+                  </p>
+                  {branch.email && (
+                    <a href={`mailto:${branch.email}`} className="link-underline inline-block break-all py-1 text-[0.95rem] text-navy-900">
+                      {branch.email}
+                    </a>
+                  )}
+                </div>
               </div>
-            </div>
-            <div className="flex gap-4">
-              <MapPin className="mt-1 h-5 w-5 shrink-0 text-saffron-600" aria-hidden="true" />
-              <div>
-                <h3 className="font-sans text-base font-semibold text-navy-900">{vijaypurOffice.label}</h3>
-                <p className="mt-1 text-[0.95rem] leading-relaxed text-muted">{vijaypurOffice.address}</p>
-                <p className="mt-1 text-[0.95rem] text-muted">
-                  Phone:{" "}
-                  <a href={`tel:${vijaypurOffice.phone}`} className="link-underline text-navy-900">
-                    {vijaypurOffice.phoneDisplay}
-                  </a>
-                </p>
-              </div>
-            </div>
+            ))}
             <div className="flex gap-4">
               <Mail className="mt-1 h-5 w-5 shrink-0 text-saffron-600" aria-hidden="true" />
               <div>
@@ -103,8 +86,10 @@ export function Contact() {
           </address>
         </div>
 
-        <div className="reveal">
-          <MapEmbed />
+        <div className="reveal grid gap-5">
+          {branches.map((branch) => (
+            <MapEmbed key={branch.key} branch={branch} />
+          ))}
         </div>
       </div>
     </section>

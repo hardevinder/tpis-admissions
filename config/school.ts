@@ -67,45 +67,51 @@ export const school = {
     consultant: { name: "Mr. Raghuvir Singh Panwar", title: "Education Consultant" },
   },
 
-  /** [site: Contact Us, Public Disclosure] [video: end card] */
-  address: {
-    street: "Ward No. 1, Near Radha Soami Satsang Beas Centre & HP Petrol Pump",
-    locality: "Ramgarh",
-    district: "Samba",
-    region: "Jammu and Kashmir",
-    regionShort: "J&K",
-    postalCode: "181141",
-    country: "IN",
-    countryName: "India",
-  },
-  locationLabel: "Ramgarh, District Samba, Jammu & Kashmir",
-  /** Short label for the hero and header. */
-  locationShort: "Ramgarh · Vijaypur · District Samba, J&K",
+  locationLabel: "Ramgarh & Vijaypur, District Samba, J&K",
 
-  /** [site: Contact Us] The site lists Vijaypur as an office, not a campus. */
-  vijaypurOffice: {
-    label: "Vijaypur Office",
-    address: "AIIMS Road, Vijaypur, District Samba, Jammu & Kashmir",
-    phone: "+918082322456",
-    phoneDisplay: "80823 22456",
-    email: "pathseekers.vijaypur@gmail.com",
-  },
+  /**
+   * The school's two branches. Names and addresses as supplied by the school
+   * (December 2026); phones and email from [site: Contact Us].
+   *
+   * `key` is used in /enquiry?branch=<key> and to recognise the matching ERP
+   * branch by name. The numeric branch ids always come from the ERP.
+   */
+  branches: [
+    {
+      key: "ramgarh",
+      name: "Ramgarh Branch",
+      locality: "Ramgarh",
+      address: "Ward No. 1, Near HP Petrol Pump, Ramgarh (Samba), Jammu and Kashmir – 181141",
+      street: "Ward No. 1, Near HP Petrol Pump",
+      postalCode: "181141",
+      phone: "+911923234100",
+      phoneDisplay: "01923-234100",
+      email: null,
+    },
+    {
+      key: "vijaypur",
+      name: "Vijaypur Branch",
+      locality: "Vijaypur",
+      address: "Vijaypur, AIIMS Road, Vijaypur, Jammu and Kashmir",
+      street: "AIIMS Road",
+      /** CONFIRM — PIN code not supplied. */
+      postalCode: null,
+      phone: "+918082322456",
+      phoneDisplay: "80823 22456",
+      email: "pathseekers.vijaypur@gmail.com",
+    },
+  ],
+  region: "Jammu and Kashmir",
+  country: "IN",
 
   contact: {
     /** Primary admissions number: [video: end card] and the site's WhatsApp link. */
     phone: "+919419191319",
     phoneDisplay: "+91 94191 91319",
     whatsapp: "919419191319",
-    /** [site: Contact Us] Ramgarh campus landline. */
-    landline: "+911923234100",
-    landlineDisplay: "01923-234100",
     email: "pathseekers.international@gmail.com",
     /** [portal] CONFIRM — shown on the previous portal, not on the official site. */
     officeHours: "Monday to Saturday, 9:00 AM – 4:00 PM",
-  },
-
-  map: {
-    query: "The Pathseekers International School, Ramgarh, Samba, Jammu and Kashmir 181141",
   },
 
   urls: {
@@ -125,7 +131,7 @@ export const school = {
     x: "https://x.com/pathseekers1JK",
   },
 
-  /** [site: Public Disclosure] */
+  /** [site: Public Disclosure] Ramgarh branch only. */
   campus: {
     areaSqM: 4088.66,
     classrooms: 15,
@@ -187,9 +193,11 @@ export const ageCriteria = [
   { level: "Class 9", age: "14 years" },
 ] as const;
 
+export type SchoolBranch = (typeof school.branches)[number];
+export type BranchKey = SchoolBranch["key"];
+
 /** Feature switches. */
 export const features = {
-  heroVideo: true,
   schoolFilm: true,
   whatsappButton: true,
   mobileActionBar: true,
