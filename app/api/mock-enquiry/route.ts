@@ -15,6 +15,7 @@
 import { NextResponse } from "next/server";
 
 const REQUIRED = [
+  "branch_id",
   "student_name",
   "father_name",
   "mother_name",
@@ -46,6 +47,10 @@ export async function POST(request: Request) {
     return NextResponse.json({ message: "Phone must be +91 followed by 10 digits." }, { status: 422 });
   }
 
+  if (body.branch_id !== 1 && body.branch_id !== 2) {
+    return NextResponse.json({ message: "Select an active branch." }, { status: 400 });
+  }
+
   const name = String(body.student_name ?? "").toLowerCase();
   if (name.includes("failvalidation")) return NextResponse.json({ message: "Student name is invalid (mock)." }, { status: 422 });
   if (name.includes("failserver")) return NextResponse.json({ message: "Internal error (mock)." }, { status: 500 });
@@ -53,6 +58,6 @@ export async function POST(request: Request) {
   if (name.includes("slow")) await new Promise((r) => setTimeout(r, 25000));
 
   // Log only non-personal fields.
-  console.info("[mock-enquiry] accepted enquiry for class:", body.class_interested);
+  console.info("[mock-enquiry] accepted enquiry for class and branch:", body.class_interested, body.branch_id);
   return NextResponse.json({ success: true, message: "Enquiry created (mock)." }, { status: 201 });
 }

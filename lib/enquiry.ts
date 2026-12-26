@@ -1,12 +1,14 @@
 import { env } from "@/config/env";
-import { enquiryClasses } from "@/config/school";
+import { enquiryClasses, school, type SchoolBranch } from "@/config/school";
 
 /**
  * Field names and shape expected by the EduBridge ERP endpoint
- * (POST /enquiries). Do not rename, add or remove keys: this is the
- * production API contract used by the previous portal.
+ * (POST /enquiries). Do not rename or remove keys: this is the production
+ * API contract.
  */
 export type EnquiryPayload = {
+  /** InstitutionBranches.id in the ERP. Left out only when the ERP has no branches. */
+  branch_id?: number;
   student_name: string;
   father_name: string;
   mother_name: string;
@@ -23,12 +25,29 @@ export type EnquiryPayload = {
   remarks: string;
 };
 
-/** Form state uses the same keys; `phone` holds the 10 local digits only. */
-export type EnquiryFormValues = EnquiryPayload;
+/** Form state uses the same keys; `phone` holds the 10 local digits only, `branch_id` the chosen radio value. */
+export type EnquiryFormValues = Omit<EnquiryPayload, "branch_id"> & { branch_id: string };
 export type EnquiryField = keyof EnquiryFormValues;
 export type EnquiryErrors = Partial<Record<EnquiryField, string>>;
 
+export type Branch = { id: number; name: string };
+
+/** The school branch an ERP branch refers to, recognised by place name. Undefined if the name is unclear. */
+export function schoolBranchFor(branch: Branch): SchoolBranch | undefined {
+  const name = branch.name.toLowerCase();
+  const matches = school.branches.filter((b) => name.includes(b.key));
+  return matches.length === 1 ? matches[0] : undefined;
+}
+
+/** ERP branch for the `branch` key in the page URL. Undefined unless exactly one fits, so parents choose instead. */
+export function requestedBranch(branches: Branch[], search: string): Branch | undefined {
+  const key = new URLSearchParams(search).get("branch");
+  const matches = key ? branches.filter((b) => schoolBranchFor(b)?.key === key) : [];
+  return matches.length === 1 ? matches[0] : undefined;
+}
+
 export const emptyEnquiry: EnquiryFormValues = {
+  branch_id: "",
   student_name: "",
   father_name: "",
   mother_name: "",
@@ -45,6 +64,7 @@ export const emptyEnquiry: EnquiryFormValues = {
 export const GENDER_OPTIONS = ["Male", "Female", "Other"] as const;
 
 export const FIELD_LIMITS: Record<EnquiryField, number> = {
+  branch_id: 11,
   student_name: 80,
   father_name: 80,
   mother_name: 80,
@@ -130,8 +150,12 @@ export function validateField(field: EnquiryField, value: string): string | unde
   }
 }
 
-export function validateEnquiry(values: EnquiryFormValues): EnquiryErrors {
+/** `branches` is what the ERP offers; a choice is required unless it offers none. */
+export function validateEnquiry(values: EnquiryFormValues, branches: Branch[]): EnquiryErrors {
   const errors: EnquiryErrors = {};
+  if (branches.length && !branches.some((b) => String(b.id) === values.branch_id)) {
+    errors.branch_id = "Please choose a school branch.";
+  }
   (Object.keys(values) as EnquiryField[]).forEach((field) => {
     const message = validateField(field, values[field]);
     if (message) errors[field] = message;
@@ -139,12 +163,30 @@ export function validateEnquiry(values: EnquiryFormValues): EnquiryErrors {
   return errors;
 }
 
-/** Build the exact payload the previous portal sent: same keys, phone as +91XXXXXXXXXX. */
+/** Build the ERP payload: phone as +91XXXXXXXXXX, branch as its numeric id. */
 export function toPayload(values: EnquiryFormValues): EnquiryPayload {
   const trimmed = Object.fromEntries(
     Object.entries(values).map(([k, v]) => [k, typeof v === "string" ? v.trim() : v]),
   ) as EnquiryFormValues;
-  return { ...trimmed, phone: `+91${normaliseMobile(trimmed.phone)}` };
+  const { branch_id, ...rest } = trimmed;
+  return {
+    ...rest,
+    ...(branch_id ? { branch_id: Number(branch_id) } : {}),
+    phone: `+91${normaliseMobile(trimmed.phone)}`,
+  };
+}
+
+/** Active branches from the ERP, default first. Throws when they cannot be loaded. */
+export async function fetchBranches(): Promise<Branch[]> {
+  const response = await fetch(`${env.enquiryApiUrl.replace(/\/+$/, "")}/branches`, {
+    cache: "no-store",
+    credentials: "omit",
+    signal: AbortSignal.timeout(env.enquiryTimeoutMs),
+  });
+  if (!response.ok) throw new Error(`Branches request failed (${response.status})`);
+  const data = (await response.json()) as { branches?: Branch[] };
+  if (!Array.isArray(data?.branches)) throw new Error("Unexpected branches response");
+  return data.branches;
 }
 
 export type SubmitResult =

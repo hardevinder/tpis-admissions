@@ -1,11 +1,12 @@
 import { Hero } from "@/components/home/Hero";
+import { Branches } from "@/components/home/Branches";
+import { CampusTour } from "@/components/home/CampusTour";
 import { TrustBar } from "@/components/home/TrustBar";
 import { About } from "@/components/home/About";
 import { WhyChoose } from "@/components/home/WhyChoose";
 import { MissionVision } from "@/components/home/MissionVision";
 import { Academics } from "@/components/home/Academics";
 import { Campus } from "@/components/home/Campus";
-import { Activities } from "@/components/home/Activities";
 import { Houses } from "@/components/home/Houses";
 import { PrincipalMessage } from "@/components/home/PrincipalMessage";
 import { SchoolLife } from "@/components/home/SchoolLife";
@@ -24,16 +25,17 @@ export default function HomePage() {
       />
       <Hero />
       <TrustBar />
+      <Branches />
       <About />
+      <CampusTour />
       <WhyChoose />
-      <MissionVision />
       <Academics />
+      <Admissions />
       <Campus />
-      <Activities />
+      <SchoolLife />
       <Houses />
       <PrincipalMessage />
-      <SchoolLife />
-      <Admissions />
+      <MissionVision />
       <Faq />
       <Contact />
       <FinalCta />

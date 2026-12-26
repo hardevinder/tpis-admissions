@@ -24,8 +24,8 @@ const body = Plus_Jakarta_Sans({
 });
 
 const session = admissionSession.label;
-const defaultTitle = `Admissions Open ${session} | ${school.name}, Ramgarh (Samba)`;
-const defaultDescription = `Admissions ${session} are open at ${school.name} (TPIS), a CBSE-affiliated, English-medium school in Ramgarh, District Samba, Jammu & Kashmir. Enquire online for Pre-Nursery to Class 9.`;
+const defaultTitle = `Admissions Open ${session} | ${school.name}, Ramgarh & Vijaypur`;
+const defaultDescription = `Admissions ${session} are open at ${school.name} (TPIS), a CBSE-affiliated, English-medium school with two branches, at Ramgarh and Vijaypur, District Samba (J&K). Enquire online for Pre-Nursery to Class 9.`;
 
 export const metadata: Metadata = {
   metadataBase: new URL(env.siteUrl),
@@ -57,12 +57,12 @@ export const metadata: Metadata = {
     url: "/",
     siteName: `${school.name} — Admissions`,
     title: `Admissions Open ${session} — ${school.name}`,
-    description: `CBSE-affiliated, English-medium school in Ramgarh, District Samba (J&K). Enquire online for Pre-Nursery to Class 9 for the ${session} session.`,
+    description: `CBSE-affiliated, English-medium school with branches at Ramgarh and Vijaypur, District Samba (J&K). Enquire online for Pre-Nursery to Class 9 for the ${session} session.`,
   },
   twitter: {
     card: "summary_large_image",
     title: `Admissions Open ${session} — ${school.name}`,
-    description: `Enquire online for Pre-Nursery to Class 9 at ${school.shortName}, Ramgarh, District Samba (J&K).`,
+    description: `Enquire online for Pre-Nursery to Class 9 at ${school.shortName}, with branches at Ramgarh and Vijaypur, District Samba (J&K).`,
   },
   robots: env.allowIndexing
     ? { index: true, follow: true, googleBot: { index: true, follow: true, "max-image-preview": "large" } }

@@ -14,10 +14,10 @@ export function Houses() {
           intro="Every student belongs to a house. Through assemblies, sport and competitions, houses teach teamwork, leadership and healthy competition — and each stands for a value we hope every child carries for life."
           align="center"
         />
-        <ul className="mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+        <ul className="mt-10 grid grid-cols-2 gap-3 sm:mt-14 sm:gap-5 lg:grid-cols-4">
           {houses.map((h) => (
             <li key={h.name} className="reveal card overflow-hidden">
-              <div className="flex items-center gap-4 p-5" style={{ backgroundColor: h.swatch, color: h.ink }}>
+              <div className="flex flex-col items-start gap-3 p-4 sm:flex-row sm:items-center sm:gap-4 sm:p-5" style={{ backgroundColor: h.swatch, color: h.ink }}>
                 <Image
                   src={h.image}
                   alt={`${h.name} emblem`}
@@ -32,7 +32,7 @@ export function Houses() {
                   <p className="text-xs font-semibold uppercase tracking-[0.18em] opacity-85">{h.colour}</p>
                 </div>
               </div>
-              <p className="p-5 text-[0.95rem] leading-relaxed text-muted">{h.value}</p>
+              <p className="p-4 text-sm sm:p-5 sm:text-[0.95rem] leading-relaxed text-muted">{h.value}</p>
             </li>
           ))}
         </ul>

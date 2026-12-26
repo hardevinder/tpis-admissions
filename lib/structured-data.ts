@@ -7,7 +7,20 @@ export function absoluteUrl(path = "/"): string {
 }
 
 export function schoolJsonLd() {
-  const { address, contact } = school;
+  const { contact } = school;
+  const branches = school.branches.map((b) => ({
+    "@type": "Place",
+    name: `${school.name}, ${b.name}`,
+    telephone: b.phone,
+    address: {
+      "@type": "PostalAddress",
+      streetAddress: b.street,
+      addressLocality: b.locality,
+      addressRegion: school.region,
+      ...(b.postalCode ? { postalCode: b.postalCode } : {}),
+      addressCountry: school.country,
+    },
+  }));
   return {
     "@context": "https://schema.org",
     "@type": ["School", "EducationalOrganization"],
@@ -20,14 +33,8 @@ export function schoolJsonLd() {
     image: absoluteUrl("/opengraph-image"),
     telephone: contact.phone,
     email: contact.email,
-    address: {
-      "@type": "PostalAddress",
-      streetAddress: address.street,
-      addressLocality: address.locality,
-      addressRegion: address.region,
-      postalCode: address.postalCode,
-      addressCountry: address.country,
-    },
+    address: branches.map((b) => b.address),
+    location: branches,
     areaServed: ["Ramgarh", "Vijaypur", "Samba", "Jammu and Kashmir"],
     founder: { "@type": "Person", name: school.leadership.chairman.name },
     sameAs: Object.values(school.social),

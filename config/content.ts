@@ -12,33 +12,24 @@ import smartClass from "@/public/images/campus/smart-class.webp";
 import computerLab from "@/public/images/campus/computer-lab.webp";
 import reception from "@/public/images/campus/reception.webp";
 
-import morningAssembly from "@/public/images/life/morning-assembly.webp";
 import schoolBand from "@/public/images/life/school-band.webp";
 import choir from "@/public/images/life/choir-performance.webp";
 import choirBlue from "@/public/images/life/choir-blue.webp";
-import culturalProgramme from "@/public/images/life/cultural-programme.webp";
-import dancePerformance from "@/public/images/life/dance-performance.webp";
-import facultyDay from "@/public/images/life/faculty-cultural-day.webp";
-import musicClass from "@/public/images/life/music-class.webp";
 import athletics from "@/public/images/life/sports-athletics.webp";
 import cricketBatting from "@/public/images/life/sports-cricket-batting.webp";
-import cricket from "@/public/images/life/sports-cricket.webp";
-import houseDrill from "@/public/images/life/house-drill.webp";
-import houseTeams from "@/public/images/life/house-teams.webp";
-import greenHouse from "@/public/images/life/green-house-assembly.webp";
-import studentsClose from "@/public/images/life/students-assembly-close.webp";
-import studentsSinging from "@/public/images/life/students-singing.webp";
-import heritageDay from "@/public/images/life/heritage-day.webp";
+import morningAssembly from "@/public/images/life/morning-assembly.webp";
 import waterPlay from "@/public/images/life/pre-primary-water-play.webp";
-import splash from "@/public/images/life/pre-primary-splash.webp";
 import plantation from "@/public/images/life/plantation-drive.webp";
 import greenDay1 from "@/public/images/life/green-day-1.webp";
-import greenDay2 from "@/public/images/life/green-day-2.webp";
-import miniMarvels from "@/public/images/life/mini-marvels-show.webp";
-import talentSoldier from "@/public/images/life/talent-show-soldier.webp";
-import talentDoctor from "@/public/images/life/talent-show-doctor.webp";
 
-import awardCeremony from "@/public/images/people/award-ceremony.webp";
+import studentsWelcome from "@/public/images/marketing/students-welcome.webp";
+import studentsFriends from "@/public/images/marketing/students-friends.webp";
+import studentWriting from "@/public/images/marketing/student-writing.webp";
+import classroomFocus from "@/public/images/marketing/classroom-focus.webp";
+import stageDance from "@/public/images/marketing/stage-dance.webp";
+import earlyYearsSteps from "@/public/images/marketing/early-years-steps.webp";
+import campusTourPoster from "@/public/images/marketing/campus-tour-poster.webp";
+
 import principalPhoto from "@/public/images/people/principal.webp";
 
 import faithHouse from "@/public/images/houses/faith.webp";
@@ -46,38 +37,31 @@ import blessingHouse from "@/public/images/houses/blessing.webp";
 import beliefHouse from "@/public/images/houses/belief.webp";
 import commitmentHouse from "@/public/images/houses/commitment.webp";
 
-import { admissionSession, enquiryClassRange, school } from "./school";
+import { admissionSession, enquiryClassRange, school, type BranchKey } from "./school";
 
 export const images = {
+  studentsWelcome,
+  studentsFriends,
+  earlyYearsSteps,
+  campusTourPoster,
   mainBuilding,
   courtyard,
-  schoolBuilding,
-  sportsGround,
-  smartClass,
-  computerLab,
-  reception,
-  morningAssembly,
-  schoolBand,
   choir,
-  culturalProgramme,
-  dancePerformance,
-  musicClass,
-  athletics,
-  cricketBatting,
-  houseTeams,
-  studentsClose,
-  waterPlay,
-  greenDay1,
-  awardCeremony,
-  principalPhoto,
+};
+
+/** Only photos known to show that branch. Without one, the card shows the school crest. */
+export const branchImages: Record<BranchKey, { src: StaticImageData; alt: string } | null> = {
+  ramgarh: { src: mainBuilding, alt: "Pathseekers school building and sports field at the Ramgarh branch" },
+  vijaypur: null,
 };
 
 export const navLinks = [
+  { href: "/#branches", label: "Branches" },
   { href: "/#about", label: "About" },
   { href: "/#academics", label: "Academics" },
-  { href: "/#campus", label: "Campus" },
-  { href: "/#school-life", label: "School Life" },
   { href: "/#admissions", label: "Admissions" },
+  { href: "/#campus", label: "Facilities" },
+  { href: "/#school-life", label: "School Life" },
   { href: "/#faq", label: "FAQs" },
   { href: "/#contact", label: "Contact" },
 ] as const;
@@ -91,7 +75,7 @@ export const whyChoose = [
   {
     icon: "Users",
     title: "Individual Attention",
-    text: "A close-knit campus of 15 classrooms, where teachers know their students by name and parents are treated as partners in each child's progress.",
+    text: "Teachers know their students by name, and parents are treated as partners in each child's progress.",
   },
   {
     icon: "GraduationCap",
@@ -163,15 +147,15 @@ export const academicStages = [
     name: "Primary",
     classes: "Classes 1 – 5",
     text: "Strong foundations in English, Hindi and Mathematics, with environmental education, computer education, general knowledge and moral education woven through the week.",
-    image: smartClass,
-    alt: "Teacher explaining the structure of the human heart on a smart board",
+    image: studentWriting,
+    alt: "Young student in uniform writing in her notebook",
   },
   {
     name: "Middle & Secondary",
     classes: "Classes 6 – 10",
     text: "English, Hindi, Mathematics, Science and Social Science taught to the CBSE syllabus, with unit tests through the year and terminal examinations at the end of each of the two terms.",
-    image: computerLab,
-    alt: "Students working on computers in the TPIS computer lab",
+    image: classroomFocus,
+    alt: "Students concentrating on written work at their classroom desks",
   },
 ] as const;
 
@@ -208,7 +192,7 @@ export const facilities = [
   {
     icon: "Building2",
     title: "Spacious Campus",
-    text: `A ${school.campus.areaSqM.toLocaleString("en-IN")} sq m campus in Ramgarh with ${school.campus.classrooms} classrooms set around open courtyards.`,
+    text: `A ${school.campus.areaSqM.toLocaleString("en-IN")} sq m campus at the Ramgarh branch, with ${school.campus.classrooms} classrooms set around open courtyards.`,
     image: courtyard,
     alt: "Arched corridors around the TPIS central courtyard",
   },
@@ -226,15 +210,6 @@ export const facilities = [
     image: reception,
     alt: "TPIS reception and visitors' lounge",
   },
-] as const;
-
-export const activities = [
-  { icon: "Trophy", title: "Cricket", image: cricketBatting, alt: "Student batting on the school cricket pitch" },
-  { icon: "Dumbbell", title: "Athletics & Drills", image: athletics, alt: "Student training on the TPIS sports field" },
-  { icon: "Music", title: "Music & Choir", image: choir, alt: "Students singing in the school choir" },
-  { icon: "Mic", title: "School Band", image: schoolBand, alt: "Students playing drums in the school band" },
-  { icon: "Palette", title: "Dance & Cultural Events", image: dancePerformance, alt: "Students performing a patriotic dance" },
-  { icon: "Users", title: "House Events", image: houseTeams, alt: "Students in red, green and yellow house T-shirts" },
 ] as const;
 
 export const houses = [
@@ -283,52 +258,28 @@ export const principalMessage = {
   closing: "Our goal for our children is to create well-rounded, good human beings.",
 };
 
-export type GalleryCategory = "Campus" | "Academics" | "Cultural" | "Sports" | "Early Years";
-
 export type GalleryItem = {
   src: StaticImageData;
   alt: string;
   caption: string;
-  category: GalleryCategory;
 };
 
+/** A short, curated set: one strong photo per side of school life. */
 export const gallery: GalleryItem[] = [
-  { src: mainBuilding, alt: "TPIS main building and sports field in Ramgarh", caption: "Our campus in Ramgarh", category: "Campus" },
-  { src: morningAssembly, alt: "Students in house colours assembled on the school lawn", caption: "Morning assembly", category: "Cultural" },
-  { src: smartClass, alt: "Smart-board lesson on the human heart", caption: "Smart-class science lesson", category: "Academics" },
-  { src: miniMarvels, alt: "Pre-primary children performing at the Mini Marvels Talent Show", caption: "Mini Marvels Talent Show", category: "Early Years" },
-  { src: cricketBatting, alt: "Student batting on the cricket pitch", caption: "Cricket on the school pitch", category: "Sports" },
-  { src: culturalProgramme, alt: "Students in tricolour turbans at a patriotic programme", caption: "Wings of Freedom programme", category: "Cultural" },
-  { src: computerLab, alt: "Students in the computer lab", caption: "Computer lab", category: "Academics" },
-  { src: courtyard, alt: "Arched corridors around the central courtyard", caption: "Central courtyard", category: "Campus" },
-  { src: greenDay1, alt: "Young learners seated in front of a tree-themed backdrop for Green Day", caption: "Green Day celebrations", category: "Early Years" },
-  { src: schoolBand, alt: "Students playing the bass drum in the school band", caption: "School band", category: "Cultural" },
-  { src: athletics, alt: "Student running on the sports field", caption: "Athletics practice", category: "Sports" },
-  { src: choirBlue, alt: "Students in blue house uniforms singing on stage", caption: "Choir performance", category: "Cultural" },
-  { src: waterPlay, alt: "Pre-primary children enjoying water play", caption: "Water play for little ones", category: "Early Years" },
-  { src: houseTeams, alt: "Students in red, green and yellow house T-shirts", caption: "House spirit", category: "Sports" },
-  { src: musicClass, alt: "Teacher playing the harmonium with students", caption: "Music with the harmonium", category: "Cultural" },
-  { src: schoolBuilding, alt: "School building and garden with play equipment", caption: "Gardens and play area", category: "Campus" },
-  { src: studentsSinging, alt: "Primary students singing together", caption: "Singing together", category: "Cultural" },
-  { src: talentSoldier, alt: "Young student dressed as a soldier speaking at a talent show", caption: "Little speakers, big dreams", category: "Early Years" },
-  { src: cricket, alt: "Students playing cricket on the school field", caption: "Cricket practice", category: "Sports" },
-  { src: dancePerformance, alt: "Students performing a patriotic dance", caption: "Patriotic dance", category: "Cultural" },
-  { src: plantation, alt: "Students planting saplings with a teacher", caption: "Plantation drive", category: "Early Years" },
-  { src: greenHouse, alt: "Students of the green house at assembly", caption: "Assembly on the lawn", category: "Sports" },
-  { src: houseDrill, alt: "Students in house colours exercising together", caption: "House drill", category: "Sports" },
-  { src: studentsClose, alt: "Students standing in line at assembly", caption: "Ready for the day", category: "Cultural" },
-  { src: talentDoctor, alt: "Young student dressed as a doctor speaking at a talent show", caption: "Dress-up talent show", category: "Early Years" },
-  { src: greenDay2, alt: "Young learners on Green Day", caption: "Green Day", category: "Early Years" },
-  { src: splash, alt: "Children splashing in a paddling pool", caption: "Summer fun", category: "Early Years" },
-  { src: facultyDay, alt: "TPIS teachers in tricolour turbans at a school programme", caption: "Our teachers", category: "Cultural" },
-  { src: heritageDay, alt: "TPIS staff on Heritage Hustle Day", caption: "Heritage Hustle Day", category: "Cultural" },
-  { src: awardCeremony, alt: "School representative receiving an award certificate", caption: "Recognition for the school", category: "Campus" },
+  { src: stageDance, alt: "Young students in red costumes performing a folk dance on stage", caption: "Dance on the school stage" },
+  { src: cricketBatting, alt: "Student batting on the cricket pitch", caption: "Cricket on the school pitch" },
+  { src: schoolBand, alt: "Students playing the bass drum in the school band", caption: "School band" },
+  { src: greenDay1, alt: "Young learners seated in front of a tree-themed backdrop for Green Day", caption: "Green Day celebrations" },
+  { src: choirBlue, alt: "Students in blue house uniforms singing on stage", caption: "Choir performance" },
+  { src: morningAssembly, alt: "Students in house colours assembled on the school lawn", caption: "Morning assembly" },
+  { src: athletics, alt: "Student running on the sports field", caption: "Athletics practice" },
+  { src: plantation, alt: "Students planting saplings with a teacher", caption: "Plantation drive" },
 ];
 
 export const admissionSteps = [
   {
     title: "Submit an admission enquiry",
-    text: "Fill in the short online form with your child's name, class and your mobile number. It takes about two minutes.",
+    text: "Choose a school branch and fill in the short online form with your child's name, class and your mobile number. It takes about two minutes.",
   },
   {
     title: "Hear from the admission office",
@@ -336,7 +287,7 @@ export const admissionSteps = [
   },
   {
     title: "Visit the school & collect the form",
-    text: "Visit the campus in Ramgarh, meet the team and collect the prospectus and admission form from the school office.",
+    text: "Visit the campus, meet the team and collect the prospectus and admission form from the school office.",
   },
   {
     title: "Written test & interaction",
@@ -384,6 +335,10 @@ export const documents = {
 
 export const faqs = [
   {
+    q: "Where are the school's branches?",
+    a: `${school.name} has two branches. ${school.branches.map((b) => `${b.name}: ${b.address}.`).join(" ")} You can choose your preferred branch in the enquiry form.`,
+  },
+  {
     q: `Which classes can I enquire about for ${admissionSession.label}?`,
     a: `This portal accepts admission enquiries for ${enquiryClassRange} for the academic session ${admissionSession.label}. For other classes, please call the admission office.`,
   },
@@ -421,6 +376,6 @@ export const faqs = [
   },
   {
     q: "Can I visit the campus?",
-    a: `Yes, parents are welcome. Submit an enquiry or call ${school.contact.phoneDisplay} and the admission office will help you plan a visit to the Ramgarh campus.`,
+    a: `Yes, parents are welcome. Submit an enquiry or call ${school.contact.phoneDisplay} and the admission office will help you plan a visit to the Ramgarh or Vijaypur branch.`,
   },
 ] as const;

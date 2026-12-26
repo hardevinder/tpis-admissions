@@ -21,18 +21,16 @@ export function About() {
           />
           <div className="reveal mt-6 space-y-5 text-base leading-relaxed text-muted sm:text-lg">
             <p>
-              {school.name} is a co-educational, English-medium school in Ramgarh, District Samba, affiliated to the
-              Central Board of Secondary Education. Founded by S. Bhupinder Singh, a retired Senior Superintendent of
-              Police, the school was created to bring quality public-school education to families in the border areas of
-              Jammu &amp; Kashmir.
+              {school.name} is a co-educational, CBSE-affiliated, English-medium school with branches at Ramgarh and
+              Vijaypur. It was founded by S. Bhupinder Singh, a retired Senior Superintendent of Police, to bring
+              quality public-school education to families in the border areas of Jammu &amp; Kashmir.
             </p>
             <p>
-              Here, strong academics go hand in hand with values, routine and self-belief. Children learn in smart
-              classrooms, play on open green fields, and find their voice on stage — guided by teachers who treat parents
-              as partners.
+              Here, strong academics go hand in hand with values, routine and self-belief, guided by teachers who treat
+              parents as partners.
             </p>
           </div>
-          <dl className="reveal mt-8 grid grid-cols-3 gap-4 border-y border-line py-6">
+          <dl className="reveal mt-8 grid grid-cols-3 items-end gap-4 border-y border-line py-6">
             <div>
               <dt className="text-xs font-medium uppercase tracking-wider text-muted">Founded</dt>
               <dd className="mt-1 font-display text-2xl text-navy-900 sm:text-3xl">{school.foundedYear}</dd>
@@ -42,7 +40,7 @@ export function About() {
               <dd className="mt-1 font-display text-2xl text-navy-900 sm:text-3xl">{school.affiliation.affiliatedSince}</dd>
             </div>
             <div>
-              <dt className="text-xs font-medium uppercase tracking-wider text-muted">Campus</dt>
+              <dt className="text-xs font-medium uppercase tracking-wider text-muted">Ramgarh branch</dt>
               <dd className="mt-1 font-display text-2xl text-navy-900 sm:text-3xl">
                 {Math.round(school.campus.areaSqM).toLocaleString("en-IN")}
                 <span className="ml-1 font-sans text-sm text-muted">sq m</span>
@@ -54,28 +52,19 @@ export function About() {
         <div className="reveal relative">
           <div className="relative aspect-[4/3] overflow-hidden rounded-[1.75rem] shadow-lift">
             <Image
-              src={images.morningAssembly}
-              alt="Students in their house colours at morning assembly on the TPIS lawn"
+              src={images.earlyYearsSteps}
+              alt="Young learners in house colours holding certificates on the steps of the Ramgarh branch"
               fill
               sizes="(min-width: 1024px) 50vw, 100vw"
               placeholder="blur"
               className="object-cover"
             />
           </div>
-          <figure className="absolute -bottom-8 left-4 w-[58%] max-w-xs overflow-hidden rounded-2xl border-4 border-ivory shadow-lift sm:left-[-1.5rem]">
-            <Image
-              src={images.awardCeremony}
-              alt="School representative receiving a certificate of recognition"
-              sizes="320px"
-              placeholder="blur"
-              className="aspect-[3/2] object-cover"
-            />
-          </figure>
         </div>
       </div>
 
       {/* Legacy timeline */}
-      <div className="container-x mt-24">
+      <div className="container-x mt-14 lg:mt-20">
         <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
           <h3 className="reveal text-2xl sm:text-3xl">Our journey so far</h3>
           <a
@@ -90,9 +79,9 @@ export function About() {
         </div>
         <ol className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
           {legacy.map((item) => (
-            <li key={item.year} className="reveal card relative p-6">
-              <span className="font-display text-3xl text-saffron-600">{item.year}</span>
-              <h4 className="mt-3 font-sans text-base font-semibold text-navy-900">{item.title}</h4>
+            <li key={item.year} className="reveal card relative p-5 sm:p-6">
+              <span className="font-display text-2xl sm:text-3xl text-saffron-600">{item.year}</span>
+              <h4 className="mt-1 font-sans text-base sm:mt-3 font-semibold text-navy-900">{item.title}</h4>
               <p className="mt-2 text-sm leading-relaxed text-muted">{item.text}</p>
             </li>
           ))}

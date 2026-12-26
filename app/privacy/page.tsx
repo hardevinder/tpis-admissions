@@ -34,8 +34,7 @@ export default function PrivacyPage() {
           <section>
             <h2>Who we are</h2>
             <p>
-              {school.name} (“the school”), {school.address.locality}, District {school.address.district},{" "}
-              {school.address.region}. The school decides how enquiry information is used. The enquiry system is provided
+              {school.name} (“the school”), with branches at Ramgarh and Vijaypur, District Samba, {school.region}. The school decides how enquiry information is used. The enquiry system is provided
               to the school by EduBridge ERP, which stores the information on the school&apos;s behalf.
             </p>
           </section>
@@ -44,7 +43,7 @@ export default function PrivacyPage() {
             <h2>What we collect</h2>
             <p>Only what you choose to enter in the enquiry form:</p>
             <ul>
-              <li>Required: the student&apos;s name, the class you are enquiring about and a mobile number.</li>
+              <li>Required: the school branch, the student&apos;s name, the class you are enquiring about and a mobile number.</li>
               <li>
                 Optional: date of birth, gender, current or previous school, parents&apos; names, email address,
                 address and any notes you add.
